@@ -1,0 +1,10 @@
+{
+  "name": "People's Space Observatory",
+  "short_name": "SpaceObs",
+  "description": "Made in India by atsintegrated & Mandar — Amateur astronomy PWA for alt/az pointing, optical depth advice, Aladin/WSL bridges, and AAVSO/NASA pipeline validation.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#070b14",
+  "theme_color": "#070b14",
+  "orientation": "any"
+}
