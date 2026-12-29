@@ -1,0 +1,346 @@
+/* src/styles/app.css — People's Space Observatory (Dark-Sky Mobile-First UI) */
+
+:root {
+  --bg: #070b14;
+  --surface: #111827;
+  --surface-alt: #1a2335;
+  --border: #263248;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --accent: #38bdf8;
+  --accent-dark: #0284c7;
+  --warn: #f59e0b;
+  --error: #ef4444;
+  --success: #10b981;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0 0 84px 0; /* space for bottom nav */
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Header */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: #f8fafc;
+}
+
+.tagline {
+  margin: 2px 0 0 0;
+  font-size: 0.85rem;
+  color: var(--accent);
+}
+
+/* Practice Flight Banner */
+.mode-banner {
+  margin: 12px 16px 0 16px;
+  padding: 10px 14px;
+  font-size: 0.85rem;
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 10px;
+  color: #bae6fd;
+}
+
+/* Main Content */
+#app-main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.view h2 {
+  margin: 0 0 12px 0;
+  font-size: 1.15rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+
+.card label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+
+select,
+input[type="text"],
+input[type="number"] {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+  color: var(--text);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+/* Buttons */
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 11px 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #03101a;
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+}
+
+.btn-primary:hover {
+  background: #7dd3fc;
+}
+
+.btn-secondary {
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.help-dot {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+}
+
+/* Bottom Navigation */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  z-index: 100;
+}
+
+.nav-btn {
+  flex: 1;
+  padding: 10px 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: transparent;
+  border: none;
+  border-top: 3px solid transparent;
+}
+
+.nav-btn small {
+  font-weight: 400;
+  font-size: 0.7rem;
+  color: inherit;
+}
+
+.nav-btn.active {
+  color: var(--accent);
+  border-top-color: var(--accent);
+  background: rgba(56, 189, 248, 0.08);
+}
+
+/* Help Hub */
+.help-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.help-tab {
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+}
+
+.help-tab.active {
+  color: #03101a;
+  background: var(--accent);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+.help-content {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.help-content h3 {
+  margin-top: 0;
+}
+
+.help-content a {
+  color: var(--accent);
+}
+
+.help-list {
+  padding-left: 18px;
+}
+
+.help-list li {
+  margin-bottom: 8px;
+}
+
+/* Guided Tour Spotlight & Card */
+.tour-highlight {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 6px rgba(56, 189, 248, 0.25);
+  border-radius: 8px;
+}
+
+.tour-card {
+  position: fixed;
+  bottom: 78px;
+  left: 16px;
+  right: 16px;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 16px;
+  background: var(--surface-alt);
+  border: 1px solid var(--accent);
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+  z-index: 200;
+}
+
+.tour-step-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+
+.tour-card h3 {
+  margin: 0 0 6px 0;
+  font-size: 1rem;
+}
+
+.tour-card p {
+  margin: 0 0 12px 0;
+  font-size: 0.88rem;
+  color: var(--text);
+}
+
+.tour-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tour-actions .btn-primary {
+  width: auto;
+  padding: 8px 18px;
+}
+
+/* Astro Co-Pilot Toast */
+.astro-toast {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  left: 16px;
+  max-width: 380px;
+  margin-left: auto;
+  padding: 12px 14px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+  z-index: 300;
+}
+
+.astro-toast.astro-warn { border-left-color: var(--warn); }
+.astro-toast.astro-error { border-left-color: var(--error); }
+.astro-toast.astro-success { border-left-color: var(--success); }
+
+.astro-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.astro-badge {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(56, 189, 248, 0.18);
+  color: var(--accent);
+}
+
+.astro-close {
+  margin-left: auto;
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.astro-toast p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text);
+}
